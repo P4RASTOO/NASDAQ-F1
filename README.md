@@ -3,7 +3,7 @@
 
 
 
-# Yahoo Finance-F1
+# Yahoo Finance-F1 an Event-Driven ML Project
 This project designs and compares two end-to-end machine learning pipelines:
 A real-time performance optimization pipeline for Mercedes-AMG PETRONAS Formula One Team
 A market intelligence and risk analytics pipeline for Yahoo Finance
