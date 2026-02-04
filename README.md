@@ -221,7 +221,7 @@ Both pipelines focus on:
 
 ---
 
-## Why Nasdaq × F1?
+## Why Nasdaq × F1? FWONK
 
 Despite operating in different domains, both systems:
 
@@ -249,6 +249,7 @@ This project demonstrates how **shared ML architecture principles** scale across
 ## Disclaimer
 
 This project is **conceptual and educational**. It does not use proprietary data from Nasdaq or Mercedes-AMG PETRONAS Formula One Team.
+While the potential of FWONK as an investment is acklowledged, there is reason to believe certain AI stocks offer greater upside potential and carry less downside risk. 
 
 ---
 
