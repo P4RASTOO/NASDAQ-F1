@@ -250,6 +250,8 @@ This project demonstrates how **shared ML architecture principles** scale across
 * **Visualization**: Grafana, Tableau
 
 ---
+## Setbacks
+I initially considered combining F1 telemetry with stock prices, but due to severe time-scale mismatch and lack of intraday equity data, I reframed the project as an event-driven analysis rather than a predictive joint model.
 
 ## Disclaimer
 
