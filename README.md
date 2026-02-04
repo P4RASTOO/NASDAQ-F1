@@ -4,16 +4,24 @@
 
 
 # Yahoo Finance-F1 an Event-Driven ML Project
-This project designs and compares two end-to-end machine learning pipelines:
-A real-time performance optimization pipeline for Mercedes-AMG PETRONAS Formula One Team
-A market intelligence and risk analytics pipeline for Yahoo Finance
-The goal is to demonstrate how ML systems operate across high-frequency, time-series, and event-driven data in both sports engineering and financial markets.
+Analyze whether high-impact Formula 1 race events influence next-day stock behavior of F1-related companies;
+Event: F1 Races
+Response: Stock Market Prices the following dates
+
+## Project Structure & ML Pipeline
+
+| Project Structure              | ML Pipeline                                                                 |
+|-------------------------------|------------------------------------------------------------------------------|
+| F1 Race Event                 | Problem definition & event labeling                                          |
+| ↓                             |                                                                              |
+| Event Feature Engineering     | Feature extraction, aggregation, and normalization                            |
+| ↓                             |                                                                              |
+| Market Reaction Window (T+1, T+3) | Target construction (returns, volatility) & temporal alignment              |
+| ↓                             |                                                                              |
+| Statistical / ML Analysis     | Modeling (regression / classification), evaluation, and hypothesis testing   |
 
 
-An intersection of high-frequency financial data and global behavioral data. It enables machine learning applications across audience analytics, sentiment modeling, and time-series forecasting, while strengthening Yahoo Finance’s client relationships through data-driven insights tied to global events.
-Partnering with the Mercedes-AMG PETRONAS Formula One Team represents a strategic move for Yahoo Finance, strengthening relationships with existing clients who are deeply engaged in Formula One. With nearly one-third of the Team’s partners already listed on Yahoo Finance’s exchange, the collaboration reinforces Yahoo Finance’s role as a trusted partner across the global financial ecosystem. Leveraging Formula One’s global audience of 1.5 billion viewers and more than 763 million fans across 21 countries, the partnership offers unparalleled international reach and brand alignment at scale.
 
-I have here, simulate F1 telemetry using public + synthetic data in a credible way.
 
 # “What’s the data opportunity here?”, this is the translation 👇
  Strategic Data Value of the Partnership
