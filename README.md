@@ -42,6 +42,9 @@ Multi-market modeling, transfer learning, regional risk modeling
 # Model Selection
 هدف	مدل‌ها
 Price Prediction (short)	LSTM / GRU / Temporal CNN
+
 Trend Classification	Random Forest / XGBoost
+
 Feature Importance	SHAP
+
 Anomaly Detection	Autoencoder
