@@ -1,12 +1,12 @@
-# NASDAQ-F1
+# Yahoo Finance-F1
 This project designs and compares two end-to-end machine learning pipelines:
 A real-time performance optimization pipeline for Mercedes-AMG PETRONAS Formula One Team
-A market intelligence and risk analytics pipeline for Nasdaq
+A market intelligence and risk analytics pipeline for Yahoo Finance
 The goal is to demonstrate how ML systems operate across high-frequency, time-series, and event-driven data in both sports engineering and financial markets.
 
 
-An intersection of high-frequency financial data and global behavioral data. It enables machine learning applications across audience analytics, sentiment modeling, and time-series forecasting, while strengthening Nasdaq’s client relationships through data-driven insights tied to global events.
-Partnering with the Mercedes-AMG PETRONAS Formula One Team represents a strategic move for Nasdaq, strengthening relationships with existing clients who are deeply engaged in Formula One. With nearly one-third of the Team’s partners already listed on Nasdaq’s exchange, the collaboration reinforces Nasdaq’s role as a trusted partner across the global financial ecosystem. Leveraging Formula One’s global audience of 1.5 billion viewers and more than 763 million fans across 21 countries, the partnership offers unparalleled international reach and brand alignment at scale.
+An intersection of high-frequency financial data and global behavioral data. It enables machine learning applications across audience analytics, sentiment modeling, and time-series forecasting, while strengthening Yahoo Finance’s client relationships through data-driven insights tied to global events.
+Partnering with the Mercedes-AMG PETRONAS Formula One Team represents a strategic move for Yahoo Finance, strengthening relationships with existing clients who are deeply engaged in Formula One. With nearly one-third of the Team’s partners already listed on Yahoo Finance’s exchange, the collaboration reinforces Yahoo Finance’s role as a trusted partner across the global financial ecosystem. Leveraging Formula One’s global audience of 1.5 billion viewers and more than 763 million fans across 21 countries, the partnership offers unparalleled international reach and brand alignment at scale.
 
 I have here, simulate F1 telemetry using public + synthetic data in a credible way.
 
@@ -22,7 +22,7 @@ Why this partnership matters from a data & ML perspective:
 Audience segmentation, engagement prediction, churn modeling
 
 #  2. Client Intelligence & Market Signals
-One-third of F1 partners are Nasdaq-listed companies
+One-third of F1 partners are Yahoo Finance-listed companies
 Opportunity to correlate:
 Market activity
 Brand exposure
@@ -30,7 +30,7 @@ Investor sentiment
 ➡️ ML Use Case:
 Sentiment analysis, event-based market reaction models, volatility prediction
 
-#  3. Time-Series at Scale (Nasdaq × F1)
+#  3. Time-Series at Scale (Yahoo Finance × F1)
 Financial time-series (prices, volume)
 Sports telemetry & event timing
 Global audience behavior over time
@@ -46,9 +46,9 @@ Regulatory environments
 ➡️ ML Use Case:
 Multi-market modeling, transfer learning, regional risk modeling
 
-# Nasdaq × Mercedes-AMG PETRONAS F1 — Event-Driven ML Pipelines
+# Yahoo Finance × Mercedes-AMG PETRONAS F1 — Event-Driven ML Pipelines
 
-This repository presents the design of **end-to-end machine learning pipelines** inspired by a strategic partnership between **Nasdaq** and the **Mercedes-AMG PETRONAS Formula One Team**.
+This repository presents the design of **end-to-end machine learning pipelines** inspired by a strategic partnership between **Yahoo Finance** and the **Mercedes-AMG PETRONAS Formula One Team**.
 
 The project demonstrates how similar ML principles can be applied across **high-frequency motorsport data** and **financial market data** to support real-time decision-making, forecasting, and risk management.
 
@@ -59,7 +59,7 @@ The project demonstrates how similar ML principles can be applied across **high-
 The repository contains **two complementary ML pipelines**:
 
 1. **Mercedes-AMG PETRONAS Formula One Team** — real-time performance optimization and strategy support
-2. **Nasdaq** — market intelligence, forecasting, and anomaly detection
+2. **Yahoo Finance** — market intelligence, forecasting, and anomaly detection
 
 Both pipelines focus on:
 
@@ -152,7 +152,7 @@ Both pipelines focus on:
 
 ---
 
-## 2. ML Pipeline — Nasdaq
+## 2. ML Pipeline — Yahoo Finance
 
 ### Business Objective
 
@@ -221,7 +221,7 @@ Both pipelines focus on:
 
 ---
 
-## Why Nasdaq × F1? FWONK
+## Why Yahoo Finance × F1? FWONK
 
 Despite operating in different domains, both systems:
 
@@ -248,7 +248,7 @@ This project demonstrates how **shared ML architecture principles** scale across
 
 ## Disclaimer
 
-This project is **conceptual and educational**. It does not use proprietary data from Nasdaq or Mercedes-AMG PETRONAS Formula One Team.
+This project is **conceptual and educational**. It does not use proprietary data from Yahoo Finance or Mercedes-AMG PETRONAS Formula One Team.
 While the potential of FWONK as an investment is acklowledged, there is reason to believe certain AI stocks offer greater upside potential and carry less downside risk. 
 
 ---
