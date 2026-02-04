@@ -1,5 +1,6 @@
 # NASDAQ-F1
 An intersection of high-frequency financial data and global behavioral data. It enables machine learning applications across audience analytics, sentiment modeling, and time-series forecasting, while strengthening Nasdaq’s client relationships through data-driven insights tied to global events.
+Partnering with the Mercedes-AMG PETRONAS Formula One Team represents a strategic move for Nasdaq, strengthening relationships with existing clients who are deeply engaged in Formula One. With nearly one-third of the Team’s partners already listed on Nasdaq’s exchange, the collaboration reinforces Nasdaq’s role as a trusted partner across the global financial ecosystem. Leveraging Formula One’s global audience of 1.5 billion viewers and more than 763 million fans across 21 countries, the partnership offers unparalleled international reach and brand alignment at scale.
 
 
 # “What’s the data opportunity here?”, this is the translation 👇
