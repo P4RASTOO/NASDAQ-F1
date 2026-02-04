@@ -23,6 +23,25 @@ Response: Stock Market Prices the following dates
 
 
 
+
+f1-event-driven-market-analysis/
+│
+├── data/
+│   ├── f1_events.csv
+│   ├── stock_daily.csv
+│
+├── notebooks/
+│   ├── 01_feature_engineering_f1.ipynb
+│   ├── 02_market_reaction.ipynb
+│   ├── 03_modeling.ipynb
+│
+├── src/
+│   ├── f1_features.py
+│   ├── market_features.py
+│
+├── README.md
+
+
 # “What’s the data opportunity here?”, this is the translation 👇
  Strategic Data Value of the Partnership
 
