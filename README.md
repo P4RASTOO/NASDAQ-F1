@@ -1,3 +1,8 @@
+
+<img width="624" height="359" alt="F1-Image-1" src="https://github.com/user-attachments/assets/74f0c9de-c128-422d-bb82-e83b36424dbc" />
+
+
+
 # Yahoo Finance-F1
 This project designs and compares two end-to-end machine learning pipelines:
 A real-time performance optimization pipeline for Mercedes-AMG PETRONAS Formula One Team
