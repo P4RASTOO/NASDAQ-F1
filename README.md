@@ -30,6 +30,7 @@ Global audience behavior over time
 ➡️ ML Use Case:
 Time-series forecasting, anomaly detection, regime shift modeling
 
+
 #  4. Global Reach = Cross-Market Modeling
 21 countries = different:
 Time zones
@@ -37,3 +38,10 @@ Market reactions
 Regulatory environments
 ➡️ ML Use Case:
 Multi-market modeling, transfer learning, regional risk modeling
+
+# Model Selection
+هدف	مدل‌ها
+Price Prediction (short)	LSTM / GRU / Temporal CNN
+Trend Classification	Random Forest / XGBoost
+Feature Importance	SHAP
+Anomaly Detection	Autoencoder
