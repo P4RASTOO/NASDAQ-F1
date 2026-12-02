@@ -1,0 +1,7 @@
+NASDAQ-F1 EVENT-DRIVEN ANALYSIS SUMMARY (2024)
+==============================================
+Event                        : 2024 Formula 1 race events (f1_events_2024.csv)
+Response Asset               : FWONK daily stock series (stock_daily_FWONK.csv)
+Feature & Merged Datasets    : merged_f1_stock_2024_features.csv
+Pipeline Stages              : Event labeling -> Feature engineering -> T+1 / T+3 market reaction windows -> Statistical / ML analysis
+Key Reframing Note           : Reframed from real-time telemetry + intraday joint modeling to a daily event-driven study due to time-scale differences and lack of intraday equity data.
