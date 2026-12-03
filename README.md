@@ -1,273 +1,69 @@
+# 🏎️ NASDAQ-F1 — The Track-to-Street Pipeline: F1 Events & Market Reaction Analysis
 
-<img width="624" height="359" alt="F1-Image-1" src="https://github.com/user-attachments/assets/74f0c9de-c128-422d-bb82-e83b36424dbc" />
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-E11D48?style=for-the-badge&logo=github&logoColor=white)
 
-
-
-# Yahoo Finance-F1 an Event-Driven ML Project
-Analyze whether high-impact Formula 1 race events influence next-day stock behavior of F1-related companies;
-Event: F1 Races
-Response: Stock Market Prices the following dates
-
-## Project Structure & ML Pipeline
-
-| Project Structure              | ML Pipeline                                                                 |
-|-------------------------------|------------------------------------------------------------------------------|
-| F1 Race Event                 | Problem definition & event labeling                                          |
-| ↓                             |                                                                              |
-| Event Feature Engineering     | Feature extraction, aggregation, and normalization                            |
-| ↓                             |                                                                              |
-| Market Reaction Window (T+1, T+3) | Target construction (returns, volatility) & temporal alignment              |
-| ↓                             |                                                                              |
-| Statistical / ML Analysis     | Modeling (regression / classification), evaluation, and hypothesis testing   |
-
-
-
-
-
-
-
-# “What’s the data opportunity here?”, this is the translation 👇
- Strategic Data Value of the Partnership
-
-Why this partnership matters from a data & ML perspective:
- #  1. Massive Behavioral Data
-  Fan engagement (regions, timing, content interaction)
-  Sponsor exposure & brand lift metrics
-  Event-driven data (races, highlights, announcements)
-➡️ ML Use Case:
-Audience segmentation, engagement prediction, churn modeling
-
-#  2. Client Intelligence & Market Signals
-One-third of F1 partners are Yahoo Finance-listed companies
-Opportunity to correlate:
-Market activity
-Brand exposure
-Investor sentiment
-➡️ ML Use Case:
-Sentiment analysis, event-based market reaction models, volatility prediction
-
-#  3. Time-Series at Scale (Yahoo Finance × F1)
-Financial time-series (prices, volume)
-Sports telemetry & event timing
-Global audience behavior over time
-➡️ ML Use Case:
-Time-series forecasting, anomaly detection, regime shift modeling
-
-
-#  4. Global Reach = Cross-Market Modeling
-21 countries = different:
-Time zones
-Market reactions
-Regulatory environments
-➡️ ML Use Case:
-Multi-market modeling, transfer learning, regional risk modeling
-
-# Yahoo Finance × Mercedes-AMG PETRONAS F1 — Event-Driven ML Pipelines
-
-This repository presents the design of **end-to-end machine learning pipelines** inspired by a strategic partnership between **Yahoo Finance** and the **Mercedes-AMG PETRONAS Formula One Team**.
-
-The project demonstrates how similar ML principles can be applied across **high-frequency motorsport data** and **financial market data** to support real-time decision-making, forecasting, and risk management.
+> **🌐 Live Track-to-Street Explorer:** [https://p4rastoo.github.io/NASDAQ-F1/](https://p4rastoo.github.io/NASDAQ-F1/)  
+> **📜 Archived System Design & Partnership Blueprint (`v1`):** [View Original README (`reports/README_legacy_v1.md`)](reports/README_legacy_v1.md)
 
 ---
 
-## Project Overview
+## 🏁 The Story: From the Pit Wall to Wall Street
 
-The repository contains **two complementary ML pipelines**:
+On a Formula 1 pit wall, engineers don't wait until the end of the season to see what happened—every Grand Prix weekend acts as a live catalyst that triggers immediate strategy updates. In consumer automotive manufacturing, that same closed-loop architecture powers **Software-Defined Vehicles (SDVs)**, where continuous vehicle telemetry drives predictive maintenance and wireless Over-the-Air (OTA) updates.
 
-1. **Mercedes-AMG PETRONAS Formula One Team** — real-time performance optimization and strategy support
-2. **Yahoo Finance** — market intelligence, forecasting, and anomaly detection
-
-Both pipelines focus on:
-
-* Time-series modeling
-* Event-driven feature engineering
-* Robust validation strategies
-* Production-ready deployment concepts
+**NASDAQ-F1** applies that exact **Track-to-Street Pipeline** to financial markets. Instead of treating global sports events and stock charts as separate worlds, this project connects **2024 Formula 1 Grand Prix weekends** directly to **FWONK** (Formula One Group) daily market behavior—measuring how real-world race events ripple into next-day (**T+1**) and multi-day (**T+3**) trading windows.
 
 ---
 
-## 1. ML Pipeline — Mercedes-AMG PETRONAS Formula One Team
+## 🔄 How the Track-to-Street Pipeline Works
 
-### Business Objective
+### 1. Architectural Parallel (Industry Context)
+Modern motorsport and connected-car manufacturers operate on a closed loop: **Signal Capture → Event Detection → Automated Action**. Financial event-driven desks use the same trigger-and-response design when global catalysts hit the calendar.
 
-* Improve car and driver performance
-* Reduce pit stop time
-* Predict component failure
-* Support race strategy decisions in real time
+| Pipeline Stage | 🏎️ Track (F1 Pit Wall) | 🚗 Street (Connected OEM) | 📈 Market (This Repository's Data) |
+| :--- | :--- | :--- | :--- |
+| **1. Signal & Trigger** | Car sensors & race-weekend events | Fleet telematics & diagnostic alerts | **2024 F1 Race Schedule** (`f1_events_2024.csv`) |
+| **2. Feature Alignment** | Lap-by-lap pace & condition deltas | Battery/ECU drift normalization | **Event-to-Stock Feature Matrix** (`merged_f1_stock_2024_features.csv`) |
+| **3. Reaction Window** | Immediate pit-window recalculation | Staged OTA firmware or service update | **Post-Race Trading Windows (`T+1`, `T+3`)** on `stock_daily_FWONK.csv` |
+| **4. Decision Output** | Real-time strategy & reliability calls | Reduced recalls & proactive maintenance | **Return, volatility & volume evaluation** in Python + Live Explorer |
 
----
-
-### Data Sources
-
-* **Telemetry data**: speed, acceleration, engine temperature, tire pressure
-* **GPS & track positioning**: lap position, sector timing, racing line deviation
-* **Sensor logs**: brake wear, vibration, power unit metrics
-* **Weather data**: track temperature, humidity, wind
-* **Driver inputs**: throttle, brake, steering angle
+*(Note: Live car telemetry and connected-fleet OTA logs serve as the architectural inspiration for this pipeline; the executable datasets in this repository focus on the 2024 F1 race calendar and daily `FWONK` equity records.)*
 
 ---
 
-### Data Ingestion & Storage
+### 2. Executable Data Workflow (Built on Our 2024 Datasets)
 
-* Real-time ingestion using **Kafka / MQTT**
-* Time-series storage with **InfluxDB**
-* Historical data archived in a **Data Lake (S3)**
-
----
-
-### Data Cleaning & Preprocessing
-
-* Sensor noise and spike removal
-* Time synchronization across multiple sensors
-* Missing value imputation
-* Feature scaling (StandardScaler / MinMaxScaler)
+| Step | Repository File / Notebook | What It Does |
+| :--- | :--- | :--- |
+| **📥 Event Ingestion** | `data/raw/f1_events_2024.csv` | Labels 2024 Formula 1 Grand Prix dates as discrete market catalysts (`T0`) |
+| **📊 Market Series Prep** | `data/raw/stock_daily_FWONK.csv` | Loads daily `FWONK` trading prices and volume across the 2024 calendar |
+| **⚙️ Feature Engineering** | `notebooks/01_feature_engineering_f1.ipynb` & `data/raw/merged_f1_stock_2024_features.csv` | Aligns race weekends with post-event trading days (`T+1`, `T+3`) and engineered features |
+| **🧪 Statistical & ML Modeling** | `notebooks/merged_f1_stock_2024_features.ipynb` | Evaluates post-race return patterns, volatility shifts, and hypothesis tests |
+| **🌐 Interactive Dashboard** | `index.html` (GitHub Pages) | Connects directly to `data/raw/*.csv` so you can switch datasets, pick numeric metrics, and inspect charts live |
 
 ---
 
-### Feature Engineering
+## 🗂️ Repository Structure
 
-* Lap-level aggregations
-* Pace and consistency profiles
-* Tire degradation rate estimation
-* Weather and track condition interactions
-
----
-
-### Model Selection
-
-| Objective              | Model Options                    |
-| ---------------------- | -------------------------------- |
-| Lap time prediction    | Gradient Boosting, XGBoost       |
-| Tire degradation       | RNN, LSTM, Time-series models    |
-| Reliability prediction | Random Forest, Survival Analysis |
-| Strategy optimization  | Reinforcement Learning           |
-
----
-
-### Training & Validation
-
-* Time-based splits (no random shuffling)
-* Session-blocked cross-validation
-* Evaluation metrics: RMSE, MAE, Recall (failure detection)
-
----
-
-### Deployment
-
-* Real-time inference via **FastAPI / Flask**
-* Strategy dashboards using **Grafana / Tableau**
-* Alerts through Slack or SMS
-
----
-
-### Monitoring & Retraining
-
-* Data drift detection
-* Weekly or post-race retraining
-* Continuous performance tracking
-
----
-
-## 2. ML Pipeline — Yahoo Finance
-
-### Business Objective
-
-* Price and return forecasting
-* Market sentiment analysis
-* Fraud and anomaly detection
-* Risk and volatility monitoring
-
----
-
-### Data Sources
-
-* **Market data**: OHLC prices, volume, order book depth
-* **External signals**: financial news, social media sentiment, macroeconomic indicators
-
----
-
-### Data Ingestion & Storage
-
-* Tick-level data ingestion
-* Streaming pipelines using **Kafka**
-* Time-series databases for historical analysis
-
----
-
-### Data Cleaning
-
-* Outlier detection and removal
-* Corporate action adjustments (splits, dividends)
-* Timestamp alignment between news and price data
-
----
-
-### Feature Engineering
-
-* Technical indicators: SMA, EMA, RSI
-* Volatility metrics: ATR, rolling standard deviation
-* NLP-based sentiment scores
-
----
-
-### Model Selection
-
-| Objective                   | Model Options          |
-| --------------------------- | ---------------------- |
-| Short-term price prediction | LSTM, GRU              |
-| Trend classification        | Random Forest, XGBoost |
-| Model interpretability      | SHAP                   |
-| Anomaly detection           | Autoencoders           |
-
----
-
-### Training & Validation
-
-* Walk-forward validation
-* Rolling window retraining
-* Metrics: RMSE, MAPE, Sharpe Ratio
-
----
-
-### Deployment
-
-* Trading signal APIs
-* Risk and exposure dashboards
-* Compliance and monitoring tools
-
----
-
-## Why Yahoo Finance × F1? FWONK
-
-Despite operating in different domains, both systems:
-
-* Rely on high-frequency time-series data
-* Are driven by real-world events
-* Require real-time inference
-* Must adapt to data drift and regime change
-
-This project demonstrates how **shared ML architecture principles** scale across sports engineering and global financial markets.
-
----
-
-## Tech Stack
-
-* **Languages**: Python
-* **Data**: Pandas, NumPy
-* **ML**: scikit-learn, XGBoost, TensorFlow / PyTorch
-* **Streaming**: Kafka, MQTT
-* **Databases**: InfluxDB, SQL
-* **APIs**: FastAPI, Flask
-* **Visualization**: Grafana, Tableau
-
----
-## Setbacks
-I initially considered combining F1 telemetry with stock prices, but due to severe time-scale mismatch and lack of intraday equity data, I reframed the project as an event-driven analysis rather than a predictive joint model.
-
-## Disclaimer
-
-This project is **conceptual and educational**. It does not use proprietary data from Yahoo Finance or Mercedes-AMG PETRONAS Formula One Team.
-While the potential of FWONK as an investment is acklowledged, there is reason to believe certain AI stocks offer greater upside potential and carry less downside risk. 
-
----
-
+```text
+NASDAQ-F1/
+├── 📂 .github/
+│   └── 📂 workflows/
+│       └── ⚙️ static.yml                         # Deploys GitHub Pages on push to main
+├── 📂 data/
+│   └── 📂 raw/
+│       ├── 📊 f1_events_2024.csv                 # 2024 Formula 1 race event schedule
+│       ├── 📊 merged_f1_stock_2024_features.csv  # Merged F1 race & FWONK window features
+│       └── 📊 stock_daily_FWONK.csv              # Daily FWONK stock market series
+├── 📂 notebooks/
+│   ├── 📓 01_feature_engineering_f1.ipynb        # F1 event feature engineering
+│   └── 📓 merged_f1_stock_2024_features.ipynb    # Event-to-stock reaction modeling & evaluation
+├── 📂 reports/
+│   ├── 📄 nasdaq_f1_event_study_summary.txt      # Plain-text summary of the event-study workflow
+│   └── 📜 README_legacy_v1.md                    # Archived original system-design README
+├── 🌐 index.html                                 # Interactive Track-to-Street CSV & T+1 / T+3 explorer
+├── 📄 LICENSE
+└── 📖 README.md                                  # Project story, pipeline architecture & live link
