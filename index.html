@@ -1,284 +1,100 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NASDAQ-F1: The Track-to-Street Pipeline Explorer</title>
-  <style>
-    :root {
-      --bg: #0b0f17;
-      --surface: #131a26;
-      --surface-2: #1b2436;
-      --border: #28354d;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --crimson: #e11d48;
-      --cyan: #06b6d4;
-      --emerald: #10b981;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    header {
-      background: linear-gradient(135deg, #111827 0%, #24121d 100%);
-      border-bottom: 3px solid var(--crimson);
-      padding: 2.2rem 0;
-    }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
-    .tag {
-      display: inline-block;
-      background: rgba(225, 29, 72, 0.16);
-      color: #fda4af;
-      border: 1px solid rgba(225, 29, 72, 0.45);
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 0.65rem;
-    }
-    h1 { font-size: 2rem; margin-bottom: 0.45rem; }
-    .subtitle { color: var(--muted); max-width: 840px; }
-    section { padding: 2rem 0; border-bottom: 1px solid var(--border); }
-    h2 { font-size: 1.38rem; margin-bottom: 0.3rem; }
-    .desc { color: var(--muted); margin-bottom: 1.3rem; font-size: 0.94rem; }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.4rem;
-    }
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--cyan);
-      border-radius: 10px;
-      padding: 1rem 1.2rem;
-    }
-    .kpi.alert { border-left-color: var(--crimson); }
-    .kpi-label { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
-    .kpi-val { font-size: 1.45rem; font-weight: 700; margin: 0.2rem 0; color: var(--text); }
-    .kpi-sub { font-size: 0.82rem; color: var(--emerald); }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-      margin-bottom: 1.4rem;
-    }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
-    }
-    .group { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
-    select, input[type="text"], .upload-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 0.42rem 0.8rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    input[type="text"] { cursor: text; min-width: 190px; }
-    .upload-btn { background: var(--cyan); color: #062028; border: none; font-weight: 700; }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
-      gap: 1.25rem;
-    }
-    canvas {
-      width: 100%;
-      height: 290px;
-      display: block;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { padding: 0.62rem 0.7rem; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { background: var(--surface-2); color: #67e8f9; }
-    .pos { color: var(--emerald); font-weight: 700; }
-    .neg { color: #fb7185; font-weight: 700; }
-    footer { padding: 2rem 0; text-align: center; color: var(--muted); font-size: 0.86rem; }
-    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="container">
-      <span class="tag">Track-to-Street Pipeline • 2024 F1 Race Calendar × FWONK Equity Series</span>
-      <h1>NASDAQ-F1: The Track-to-Street Pipeline Explorer</h1>
-      <p class="subtitle">
-        Directly reads your repository datasets (<code>merged_f1_stock_2024_features.csv</code>, <code>f1_events_2024.csv</code>, and <code>stock_daily_FWONK.csv</code>) to inspect how FWONK behaves across post-race trading windows.
-      </p>
-    </div>
-  </header>
-
-  <main class="container">
-    <section>
-      <h2>Dataset &amp; Reaction Window Summary</h2>
-      <p class="desc" id="load-status">Loading <code>data/raw/merged_f1_stock_2024_features.csv</code> from your repository...</p>
-
-      <div class="kpi-grid">
-        <div class="kpi alert">
-          <div class="kpi-label">Active Dataset</div>
-          <div class="kpi-val" id="kpi-file">merged_f1_stock</div>
-          <div class="kpi-sub" id="kpi-rows">0 rows loaded</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Selected Metric Column</div>
-          <div class="kpi-val" id="kpi-col">—</div>
-          <div class="kpi-sub" id="kpi-avg">Mean: —</div>
-        </div>
-        <div class="kpi alert">
-          <div class="kpi-label">Positive vs. Negative Days</div>
-          <div class="kpi-val" id="kpi-winrate">—</div>
-          <div class="kpi-sub">Across filtered rows</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Peak / Min Observation</div>
-          <div class="kpi-val" id="kpi-range">—</div>
-          <div class="kpi-sub">Selected metric spread</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="toolbar">
-          <div class="group">
-            <label for="dataset-select" style="font-size:0.84rem; color:var(--muted);">Repo CSV:</label>
-            <select id="dataset-select" onchange="loadRepoCsv(this.value)">
-              <option value="data/raw/merged_f1_stock_2024_features.csv" selected>merged_f1_stock_2024_features.csv</option>
-              <option value="data/raw/f1_events_2024.csv">f1_events_2024.csv</option>
-              <option value="data/raw/stock_daily_FWONK.csv">stock_daily_FWONK.csv</option>
-            </select>
-            <label for="metric-select" style="font-size:0.84rem; color:var(--muted);">Numeric Column:</label>
-            <select id="metric-select" onchange="renderDashboard()"></select>
-          </div>
-          <div class="group">
-            <input type="text" id="search-box" placeholder="Search race, date, or value..." oninput="renderDashboard()" />
-            <label class="upload-btn">
-              ⬆ Open Local CSV
-              <input type="file" accept=".csv" style="display:none;" onchange="handleManualCsv(event)" />
-            </label>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <h3 style="font-size:1rem; margin-bottom:0.5rem;">Observation Bars (<span id="bar-title">Selected Metric</span>)</h3>
-            <canvas id="barCanvas" width="540" height="290"></canvas>
-          </div>
-          <div>
-            <h3 style="font-size:1rem; margin-bottom:0.5rem;">Sequential Trend Across Rows</h3>
-            <canvas id="lineCanvas" width="540" height="290"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Repository Data Records (<span id="table-count">0</span> Rows Shown)</h2>
-      <p class="desc">Displaying the actual columns and rows from your selected CSV file.</p>
-      <div class="card" style="overflow-x:auto;">
-        <table>
-          <thead id="table-head"></thead>
-          <tbody id="table-body"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      NASDAQ-F1 Track-to-Street Pipeline • Built by <strong>Parastoo Azimi</strong>
-    </div>
-  </footer>
-
-  <script>
-    let headers = [];
-    let rowsData = [];
-    let labelCol = "";
-
-    function parseCsv(text) {
-      const lines = text.trim().split(/\r?\n/).filter(Boolean);
-      if (lines.length < 2) return { headers: [], rows: [] };
-      const hdrs = lines[0].split(",").map(h => h.trim().replace(/^"|"$/g, ""));
-      const rows = lines.slice(1).map(line => {
-        const vals = line.split(",").map(v => v.trim().replace(/^"|"$/g, ""));
-        const obj = {};
-        hdrs.forEach((h, i) => { obj[h] = vals[i] ?? ""; });
-        return obj;
-      });
-      return { headers: hdrs, rows };
+function getFilteredRows() {
+      const q = document.getElementById("search-box").value.trim().toLowerCase();
+      if (!q) return rowsData;
+      return rowsData.filter(r => headers.some(h => String(r[h]).toLowerCase().includes(q)));
     }
 
-    function detectColumns() {
-      const numericCols = headers.filter(h => {
-        const nums = rowsData
-          .map(row => row[h])
-          .filter(val => val !== "" && val !== null && val !== undefined && !Number.isNaN(Number(val)));
-        return nums.length >= Math.max(1, Math.floor(rowsData.length * 0.5));
-      });
-      labelCol = headers.find(h => !numericCols.includes(h)) || headers[0] || "";
+    function drawCharts(filtered, col) {
+      const pts = filtered.map(r => ({
+        lbl: String(r[labelCol] || "").slice(0, 10),
+        val: Number(r[col])
+      })).filter(p => !Number.isNaN(p.val));
 
-      const metricSelect = document.getElementById("metric-select");
-      metricSelect.innerHTML = "";
-      const preferred = numericCols.find(c => /t\+?1|return|ret|close|change/i.test(c)) || numericCols[0] || headers[0];
+      const bCan = document.getElementById("barCanvas");
+      const bCtx = bCan.getContext("2d");
+      bCtx.clearRect(0, 0, bCan.width, bCan.height);
+      if (pts.length) {
+        const slice = pts.slice(0, 35);
+        const maxAbs = Math.max(...slice.map(p => Math.abs(p.val)), 0.0001);
+        const minVal = Math.min(...slice.map(p => p.val));
+        const hasNeg = minVal < 0;
+        const baseY = hasNeg ? bCan.height / 2 : bCan.height - 32;
+        const slotW = (bCan.width - 50) / slice.length;
+        const barW = Math.max(4, Math.min(34, slotW * 0.6));
 
-      (numericCols.length ? numericCols : headers).forEach(col => {
-        const opt = document.createElement("option");
-        opt.value = col;
-        opt.textContent = col;
-        if (col === preferred) opt.selected = true;
-        metricSelect.appendChild(opt);
-      });
-    }
+        bCtx.strokeStyle = "#334155";
+        bCtx.beginPath(); bCtx.moveTo(25, baseY); bCtx.lineTo(bCan.width - 20, baseY); bCtx.stroke();
 
-    async function loadRepoCsv(path) {
-      document.getElementById("load-status").textContent = `Loading ${path}...`;
-      try {
-        const res = await fetch(path);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const text = await res.text();
-        const parsed = parseCsv(text);
-        headers = parsed.headers;
-        rowsData = parsed.rows;
-        const shortName = path.split("/").pop();
-        document.getElementById("kpi-file").textContent = shortName.replace(".csv", "");
-        document.getElementById("load-status").textContent = `Connected directly to ${path} (${rowsData.length} records).`;
-        detectColumns();
-        renderDashboard();
-      } catch (err) {
-        document.getElementById("load-status").textContent =
-          `Could not auto-fetch ${path} (${err.message}). Use "Open Local CSV" to load your file directly.`;
+        slice.forEach((p, i) => {
+          const x = 28 + i * slotW + (slotW - barW) / 2;
+          const scale = hasNeg ? bCan.height * 0.36 : bCan.height * 0.72;
+          const barH = (Math.abs(p.val) / maxAbs) * scale;
+          const y = p.val >= 0 ? baseY - barH : baseY;
+          bCtx.fillStyle = p.val >= 0 ? "#10b981" : "#e11d48";
+          bCtx.fillRect(x, y, barW, barH);
+        });
+      }
+
+      const lCan = document.getElementById("lineCanvas");
+      const lCtx = lCan.getContext("2d");
+      lCtx.clearRect(0, 0, lCan.width, lCan.height);
+      if (pts.length > 1) {
+        const minV = Math.min(...pts.map(p => p.val));
+        const maxV = Math.max(...pts.map(p => p.val));
+        const span = maxV - minV || 1;
+        const pad = { top: 24, right: 20, bottom: 30, left: 45 };
+
+        lCtx.strokeStyle = "#06b6d4";
+        lCtx.lineWidth = 2.2;
+        lCtx.beginPath();
+        pts.forEach((p, i) => {
+          const x = pad.left + ((lCan.width - pad.left - pad.right) * i) / (pts.length - 1);
+          const y = pad.top + ((maxV - p.val) / span) * (lCan.height - pad.top - pad.bottom);
+          if (i === 0) lCtx.moveTo(x, y); else lCtx.lineTo(x, y);
+        });
+        lCtx.stroke();
       }
     }
 
-    function handleManualCsv(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const parsed = parseCsv(reader.result);
-        headers = parsed.headers;
-        rowsData = parsed.rows;
-        document.getElementById("kpi-file").textContent = file.name.replace(".csv", "");
-        document.getElementById("load-status").textContent = `Loaded ${file.name} (${rowsData.length} records).`;
-        detectColumns();
-        renderDashboard();
-      };
-      reader.readAsText(file);
-    }
+    function renderDashboard() {
+      const col = document.getElementById("metric-select").value;
+      const filtered = getFilteredRows();
+      document.getElementById("bar-title").textContent = col || "Metric";
+      document.getElementById("kpi-rows").textContent = `${filtered.length} rows shown`;
+      document.getElementById("kpi-col").textContent = col || "—";
 
-    function getFilteredRows() {
-      const q = document.getElementById("search-box").value.trim().toLowerCase();
-      if (!q) return rowsData;
-      return rowsData.filter(r
+      const nums = filtered
+        .map(r => r[col])
+        .filter(v => v !== "" && v !== null && v !== undefined && !Number.isNaN(Number(v)))
+        .map(Number);
+
+      if (nums.length) {
+        const avg = nums.reduce((a, b) => a + b, 0) / nums.length;
+        const pos = nums.filter(n => n > 0).length;
+        const neg = nums.filter(n => n < 0).length;
+        const minV = Math.min(...nums);
+        const maxV = Math.max(...nums);
+        document.getElementById("kpi-avg").textContent = `Mean: ${avg.toFixed(4)}`;
+        document.getElementById("kpi-winrate").textContent = `${pos} Pos / ${neg} Neg`;
+        document.getElementById("kpi-range").textContent = `${minV.toFixed(2)} to ${maxV.toFixed(2)}`;
+      } else {
+        document.getElementById("kpi-avg").textContent = "Non-numeric column";
+        document.getElementById("kpi-winrate").textContent = "—";
+        document.getElementById("kpi-range").textContent = "—";
+      }
+
+      drawCharts(filtered, col);
+
+      const displayCols = headers.slice(0, 8);
+      document.getElementById("table-head").innerHTML = `<tr>${displayCols.map(h => `<th>${h}</th>`).join("")}</tr>`;
+      const slice = filtered.slice(0, 50);
+      document.getElementById("table-count").textContent = `${slice.length} of ${filtered.length}`;
+      document.getElementById("table-body").innerHTML = slice.map(r => `
+        <tr>${displayCols.map(h => {
+          const val = r[h];
+          const num = Number(val);
+          const cls = h === col && val !== "" && !Number.isNaN(num) ? (num > 0 ? "pos" : (num < 0 ? "neg" : "")) : "";
+          return `<td class="${cls}">${val}</td>`;
+        }).join("")}</tr>
+      `).join("");
+    }
