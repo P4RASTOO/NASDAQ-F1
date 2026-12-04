@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NASDAQ-F1 — 2024 F1 Race Events &amp; FWONK Stock Reaction Explorer</title>
+  <title>NASDAQ-F1: The Track-to-Street Pipeline Explorer</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -114,8 +114,8 @@
 <body>
   <header>
     <div class="container">
-      <span class="tag">Event-Driven Analysis • 2024 F1 Race Calendar × FWONK Equity Series</span>
-      <h1>NASDAQ-F1: Event-Driven Market Reaction Explorer</h1>
+      <span class="tag">Track-to-Street Pipeline • 2024 F1 Race Calendar × FWONK Equity Series</span>
+      <h1>NASDAQ-F1: The Track-to-Street Pipeline Explorer</h1>
       <p class="subtitle">
         Directly reads your repository datasets (<code>merged_f1_stock_2024_features.csv</code>, <code>f1_events_2024.csv</code>, and <code>stock_daily_FWONK.csv</code>) to inspect how FWONK behaves across post-race trading windows.
       </p>
@@ -198,7 +198,7 @@
 
   <footer>
     <div class="container">
-      NASDAQ-F1 Event-Driven Analysis • Built by <strong>Parastoo Azimi</strong>
+      NASDAQ-F1 Track-to-Street Pipeline • Built by <strong>Parastoo Azimi</strong>
     </div>
   </footer>
 
@@ -222,7 +222,9 @@
 
     function detectColumns() {
       const numericCols = headers.filter(h => {
-        const nums = rowsData.map(r => Number(r[h])).filter(n => !Number.isNaN(n) && r[h] !== "");
+        const nums = rowsData
+          .map(row => row[h])
+          .filter(val => val !== "" && val !== null && val !== undefined && !Number.isNaN(Number(val)));
         return nums.length >= Math.max(1, Math.floor(rowsData.length * 0.5));
       });
       labelCol = headers.find(h => !numericCols.includes(h)) || headers[0] || "";
